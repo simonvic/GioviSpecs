@@ -343,27 +343,27 @@ if notAColor is <r, g, b> do {
 notAColor -> <r, g, b> # ERROR: fail!
 ```
 
-*Are we ok with overloading the `is` operator to do both type (exact) check and
-pattern matching?*
-
-```ruby
-if i {
-	is Int do "i is a Int" -> _out
-	is [Int] do "i is a list of Int"()
-
-	# enforce `type.` syntax?
-	is type.Int do something()
-	is type.[Int] do something()
-}
-```
-
-*Or should we let @candidate(see:type_rel_op) to handle type checking?*
-
-```ruby
-# strawman syntax
-if i.type = Int do something()
-if i.type = [Int] do something()
-```
+> *Are we ok with overloading the `is` operator to do both type (exact) check
+> and pattern matching?*
+> 
+> ```ruby
+> if i {
+> 	is Int do "i is a Int" -> _out
+> 	is [Int] do "i is a list of Int"()
+> 
+> 	# enforce `type.` syntax?
+> 	is type.Int do something()
+> 	is type.[Int] do something()
+> }
+> ```
+> 
+> *Or should we let @candidate(see:type_rel_op) to handle type checking?*
+> 
+> ```ruby
+> # strawman syntax
+> if i.type = Int do something()
+> if i.type = [Int] do something()
+> ```
 
 #### Pattern scope
 
