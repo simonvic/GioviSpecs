@@ -127,37 +127,6 @@ This is *italic*, **bold**, __underline__, `code`
 }#
 ````
 
-## @candidate Directives
-
-You can "tag" a tool, to tell the comment is aimed at them
-
-```ruby
-#@formatter disable
-_out   <-        "this will not be formatted"
-#@formatter enable
-
-foo() {
-	return;
-	#@lsp ignore:dead-code
-	_out <- "this is deadcode"
-}
-```
-
-Opening and closing directives
-
-```ruby
-#@formatter align:true {
-[
-	[0 0.0 0]
-	[0 0   0]
-]
-#@formatter }
-
-#@formatter minimize:true {
-someFunction(x Int,y Int)=>Int{=>x+y}
-#@formatter }
-```
-
 # Operators
 
 ## Arithmetic operators
@@ -3974,6 +3943,37 @@ import A # ERROR: cycle detected
 Like in rust
 
 # @candidate Other
+
+## @candidate Directives
+
+You can "tag" a tool, to tell the comment is aimed at them
+
+```ruby
+#@formatter disable
+_out   <-        "this will not be formatted"
+#@formatter enable
+
+foo() {
+	return;
+	#@lsp ignore:dead-code
+	_out <- "this is deadcode"
+}
+```
+
+Opening and closing directives
+
+```ruby
+#@formatter align:true {
+[
+	[0 0.0 0]
+	[0 0   0]
+]
+#@formatter }
+
+#@formatter minimize:true {
+someFunction(x Int,y Int)=>Int{=>x+y}
+#@formatter }
+```
 
 ## @candidate Infinity and NaN
 
