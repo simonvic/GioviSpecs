@@ -4327,7 +4327,7 @@ if true do {
 	_out <- "{
 		"\{helloMsg.toUpperCase()\}" is a very common phrase}
 		}"
-	_out <- "{the \{ is called opening brace while \} is a closing brace}"
+	_out <- "{the { is called opening brace while } is a closing brace}"
 }
 ```
 
