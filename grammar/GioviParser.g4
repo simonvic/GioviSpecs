@@ -322,8 +322,8 @@ accessKey
     ;
 
 typeList:     '[' type ('*' '*' initSize=expression)? ']';
-listCreation: '[' listEntries ']';
-listEntries:  (listEntry ','?)*;
+listCreation: '[' listEntries? ']';
+listEntries:  (listEntry ','?)+;
 listEntry:    expression | range;
 // TODO: listEntries ->+ list
 
