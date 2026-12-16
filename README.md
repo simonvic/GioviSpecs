@@ -4252,6 +4252,12 @@ Something like xpath or jq? Or maybe language syntax itself?
 "💩".1 -> _out # should be single char
 ```
 
+## @candidate Support all unicode planes
+
+```ruby
+"hello \u{ABCDEF} world" -> _out
+```
+
 ## @candidate Hoisting
 
 Structs and functions in a scope will be visited first, so we can use them
