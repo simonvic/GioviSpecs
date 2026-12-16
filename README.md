@@ -5472,6 +5472,14 @@ alias giovi.util.Ansi::[
 ]
 ```
 
+## @candidate Conditional import
+
+```ruby
+try import "$foo"
+
+if something do import "$foo" # ?????
+```
+
 ## @candidate Default access operator
 
 For consistency, `._default` could be used on types for spawning, and
