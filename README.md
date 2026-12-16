@@ -5804,6 +5804,37 @@ for i in 0..10 do {
 {funcs.3}() -> _out # 16
 ```
 
+## @candidate(requires:type_rel_op) List patterns
+
+```ruby
+csv / "," -> [first, second, third]
+if someList {
+	is [a, b, c] do -> "[$a $b $c]" -> _out
+	is [_, b] do -> "[_ $b]" -> _out
+	is [foo] do -> "[foo]" -> _out
+	is type.[foo] do -> "the type is foo" -> _out
+}
+```
+
+How to specify type?
+
+```ruby
+csv / "," -> [first, second, third][Text]
+if someList {
+	is [a, b, c][Int] do -> "[$a $b $c]" -> _out
+	is [_, b][Real] do -> "[_ $b]" -> _out
+	is [foo][Text] do -> "[foo]" -> _out
+	is type.[foo] do -> "the type is foo" -> _out
+}
+```
+
+Also is ambiguous with iterator pattern
+
+```ruby
+for [a,b,c] in matrix do a -> _out # first cell
+for [a] in matrix do a -> _out # ????
+```
+
 <!-- 
 vim: noet
 -->
