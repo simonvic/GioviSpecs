@@ -4331,7 +4331,7 @@ if true do {
 }
 ```
 
-## @candidate Condensed nested fields label
+## @candidate Flattened fields labels
 
 ```ruby
 Person <
