@@ -5835,6 +5835,28 @@ for [a,b,c] in matrix do a -> _out # first cell
 for [a] in matrix do a -> _out # ????
 ```
 
+## @candidate Reserved identifiers for arguments
+
+```ruby
+# giovi foo.giovi a b c
+_0 -> _out # giovi
+_1 -> _out # foo.giovi
+_2 -> _out # a
+_3 -> _out # b
+_4 -> _out # c
+```
+
+or with args
+
+```ruby
+# giovi foo.giovi a b c
+_args.0 -> _out # giovi
+_args.1 -> _out # foo.giovi
+_args.2 -> _out # a
+_args.3 -> _out # b
+_args.4 -> _out # c
+```
+
 <!-- 
 vim: noet
 -->
