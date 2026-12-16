@@ -188,7 +188,7 @@ fieldDeclaration: identifier (type defaultDefinition? | SELF) ','?;
 
 selfFunctionDeclaration: selfFunctionSignature body=block ;
 
-selfFunctionSignature: self=SELF? name=identifier formalParameters (RETURN_SYM (returnType=type | returnSelf=SELF))? ;
+selfFunctionSignature: self=SELF? FUNCTION? name=identifier formalParameters (RETURN_SYM (returnType=type | returnSelf=SELF))? ;
 
 structCreation: (STRUCT '.')? typeQualified '.' (recordCreationBody | tupleCreationBody) ;
 
@@ -204,7 +204,7 @@ recordEntry: identifier ':' expression ;
 
 //////////////////////////////////////////////////////////////////////////////// FUNCTIONS
 
-functionDeclaration: functionSignature body=block ;
+functionDeclaration: FUNCTION? functionSignature body=block ;
 
 functionSignature: name=identifier anonFunctionSignature ;
 
