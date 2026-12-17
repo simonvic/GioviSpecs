@@ -5789,7 +5789,7 @@ AGE -> _out
 as an actual closure
 
 ```giovi
-funcs [function()=>Int]]
+funcs [function()=>Int]
 for i in 0..10 do {
 	# strawman syntax
 	funcs +<- closure.() => Int { => i^2 }
@@ -5801,10 +5801,22 @@ for i in 0..10 do {
 or via constant arguments
 
 ```giovi
-funcs [function(const i Int)=>Int]]
+funcs [function(const i Int)=>Int]
 for i in 0..10 do {
 	# strawman syntax
 	funcs +<- function.(i) => Int { => i^2 }
+}
+{funcs.2}() -> _out # 9
+{funcs.3}() -> _out # 16
+```
+
+or via const keyword
+
+```giovi
+funcs [const function(i Int)=>Int]
+for i in 0..10 do {
+	# strawman syntax
+	funcs +<- const function.(i) => Int { => i^2 }
 }
 {funcs.2}() -> _out # 9
 {funcs.3}() -> _out # 16
