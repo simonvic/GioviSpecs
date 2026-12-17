@@ -5875,6 +5875,12 @@ _args.3 -> _out # b
 _args.4 -> _out # c
 ```
 
+## @candidate Type inference from default
+
+```ruby
+var foo default 69
+```
+
 <!-- 
 vim: noet
 -->
