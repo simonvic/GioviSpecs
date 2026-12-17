@@ -1893,8 +1893,16 @@ Text can also contain Unicode escapes, which will be interpolated with the
 character at the specified codepoint.
 
 ```ruby
-"\u0068\u0065\u006c\u006c\u006f\u0020\u0077\u006f\u0072\u006c\u0064" -> _out
+"\u{0068}\u{0065}\u{006c}\u{006c}\u{006f}\u{0020}\u{0077}\u{006f}\u{0072}\u{006c}\u{0064}" -> _out
 # hello world
+```
+
+It's possible to represent Unicode codepoints outside the basic multilingual plane without having to use surrogate code
+points.
+
+```ruby
+"\u{1F4A9}" -> _out # 💩
+"\u{D83D}\u{DCA9}" -> _out # 💩
 ```
 
 #### @candidate Text types
@@ -4250,12 +4258,6 @@ Something like xpath or jq? Or maybe language syntax itself?
 "💩".0 -> _out # should be :poop:
 "💩".0 -> _out # should be single char
 "💩".1 -> _out # should be single char
-```
-
-## @candidate Support all unicode planes
-
-```ruby
-"hello \u{ABCDEF} world" -> _out
 ```
 
 ## @candidate Hoisting

@@ -111,7 +111,7 @@ EXACT_TEXT_LITERAL:       '\'' (~['\\\r\n] | EscapeSequence)* '\'';
 
 fragment EscapeSequence:  CharacterEscape | UnicodeEscape ;
 fragment CharacterEscape: '\\' [btnfrs"'\\${}] ;
-fragment UnicodeEscape:   '\\' 'u'+ HexDigit HexDigit HexDigit HexDigit ;
+fragment UnicodeEscape:   '\\u{' HexDigit+ '}' ;
 
 INTEGER_LITERAL
     : NumeralDecimal IntegerSuffix?
